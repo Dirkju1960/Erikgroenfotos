@@ -1,0 +1,64 @@
+body {
+    background-color: #f5f0e2;
+    color: #30451f;
+    font-family: Georgia, serif;
+    text-align: center;
+    padding: 40x 20px;
+}
+
+h1 {
+    font-size: 42px;
+}
+nav {
+    margin-top: 30px;
+}
+
+nav a {
+    color: #30451f;
+    text-decoration: none;
+    margin: 0 12px;
+    font-size: 18px;
+}
+
+nav a:hover {
+    text-decoration: underline;
+}
+nav {
+    margin-top: 30px;
+}
+
+nav a {
+    color: #30451f;
+    text-decoration: none;
+    margin: 0 12px;
+    font-size: 18px;
+}
+
+nav a:hover {
+    text-decoration: underline;
+}img {
+    max-width: 70%;
+    height: auto;
+    display: block;
+    margin: 40px auto 0;
+}
+p {
+    max-width: 700px;
+    margin: 25px auto;
+    font-size: 19px;
+    line-height: 1.7;
+}.groep-leeg summary {
+  opacity: 0.55;
+}
+
+.foto-teller {
+  opacity: 0.7;
+  font-weight: normal;
+  margin-left: 0.25rem;
+}details.groep-leeg > summary {
+  color: rgba(35, 56, 39, 0.42);
+}
+
+details:not(.groep-leeg) > summary {
+  color: #233827;
+}

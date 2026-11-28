@@ -47,8 +47,8 @@ p {
     margin: 25px auto;
     font-size: 19px;
     line-height: 1.7;
-}details:not(:has(img)) summary {
-  opacity: 0.55;
+}details:(:has(img)) summary {
+  opacity: 1;
 }
 
 .foto-teller {
@@ -57,6 +57,7 @@ p {
   margin-left: 0.25rem;
 }
 }details.not(:has(img)) > summary }
+   opacity: 0.55
   color: rgba(35, 56, 39, 0.42);
 }
 }.gambia-kolommen {

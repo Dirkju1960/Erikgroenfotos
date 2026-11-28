@@ -57,6 +57,20 @@ p {
   margin-left: 0.25rem;
 }details.groep-leeg > summary {
   color: rgba(35, 56, 39, 0.42);
+}.gambia-kolommen {
+  column-count: 2;
+  column-gap: 24px;
+}
+
+.gambia-kolommen > details {
+  break-inside: avoid;
+  margin-bottom: 12px;
+}
+
+@media (max-width: 768px) {
+  .gambia-kolommen {
+    column-count: 1;
+  }
 }
 
 details:not(.groep-leeg) > summary {

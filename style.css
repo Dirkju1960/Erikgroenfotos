@@ -47,7 +47,7 @@ p {
     margin: 25px auto;
     font-size: 19px;
     line-height: 1.7;
-}.groep-leeg summary {
+}.details:not(:has(img))summary {
   opacity: 0.55;
 }
 

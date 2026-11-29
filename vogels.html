@@ -532,7 +532,10 @@ details:not(.groep-leeg) > summary {
   
 
 
-      
+      <script>
+document.querySelectorAll("details").forEach((groep) => {
+  const samenvatting = groep.querySelector("summary");
+  const aantalFotos = groep.querySelectorAll("img").length;
       if (!samenvatting) return;
 
       if (aantalFotos > 0) {

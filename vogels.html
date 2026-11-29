@@ -533,14 +533,14 @@ details:not(.groep-leeg) > summary {
       }
     });
   </script>
-  <div id="lightbox" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.9);z-index:9999;align-items:center;justify-content:center;flex-direction:column;padding:20px;">
-  <button id="lb-sluit" type="button" style="position:fixed;top:16px;right:20px;font-size:28px;background:none;border:none;color:#fff;cursor:pointer;">&times;</button>
+<div id="lightbox" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.9);z-index:9999;align-items:center;justify-content:center;flex-direction:column;padding:20px;">
+  <button id="lb-sluit" type="button" style="position:fixed;top:16px;right:20px;font-size:32px;line-height:1;background:none;border:none;color:#fff;cursor:pointer;">&times;</button>
   <div style="display:flex;align-items:center;gap:16px;max-width:95vw;">
     <button id="lb-vorige" type="button" style="padding:10px 16px;font-size:18px;cursor:pointer;">&larr; Vorige</button>
     <img id="lb-img" src="" alt="" style="max-height:78vh;max-width:75vw;object-fit:contain;" />
     <button id="lb-volgende" type="button" style="padding:10px 16px;font-size:18px;cursor:pointer;">Volgende &rarr;</button>
   </div>
-  <p id="lb-bijschrift" style="color:#fff;margin-top:12px;text-align:center;"></p>
+  <p id="lb-bijschrift" style="color:#fff;margin-top:12px;text-align:center;max-width:85vw;"></p>
 </div>
 
 <script>
@@ -551,10 +551,13 @@ details:not(.groep-leeg) > summary {
   const bijschrift = document.getElementById('lb-bijschrift');
   let index = 0;
 
+  if (!figures.length || !box || !img) return;
+
   function toon(i) {
     index = (i + figures.length) % figures.length;
     const fig = figures[index];
     img.src = fig.getAttribute('data-foto');
+    img.alt = fig.getAttribute('data-bijschrift') || '';
     bijschrift.textContent = fig.getAttribute('data-bijschrift') || '';
     box.style.display = 'flex';
   }
@@ -574,7 +577,9 @@ details:not(.groep-leeg) > summary {
   document.getElementById('lb-vorige').addEventListener('click', () => toon(index - 1));
   document.getElementById('lb-volgende').addEventListener('click', () => toon(index + 1));
   document.getElementById('lb-sluit').addEventListener('click', sluit);
-  box.addEventListener('click', (e) => { if (e.target === box) sluit(); });
+  box.addEventListener('click', (e) => {
+    if (e.target === box) sluit();
+  });
 
   document.addEventListener('keydown', (e) => {
     if (box.style.display !== 'flex') return;

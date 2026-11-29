@@ -531,25 +531,7 @@ details:not(.groep-leeg) > summary {
     <details><summary>Gorzen en griendvogels</summary><p class="leeg">Nog geen foto's toegevoegd.</p></details>
   
 
-  <div class="vergroot-scherm" id="vergrootScherm">
-    <div class="vergroot-inhoud">
-      <img id="vergrootFoto" src="" alt="" />
-      <p class="vergroot-bijschrift" id="vergrootBijschrift"></p>
-      <button type="button" class="vergroot-sluiten" id="vergrootSluiten">Sluiten</button>
-    </div>
-  </div>
 
-  <script>
-    const vergrootScherm = document.getElementById("vergrootScherm");
-    const vergrootFoto = document.getElementById("vergrootFoto");
-    const vergrootBijschrift = document.getElementById("vergrootBijschrift");
-    const vergrootSluiten = document.getElementById("vergrootSluiten");
-
-    
-    
-    document.querySelectorAll("details").forEach((groep) => {
-      const samenvatting = groep.querySelector("summary");
-      const aantalFotos = groep.querySelectorAll("img").length;
       
       if (!samenvatting) return;
 

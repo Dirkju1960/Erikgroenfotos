@@ -515,22 +515,7 @@ details:not(.groep-leeg) > summary {
     const vergrootBijschrift = document.getElementById("vergrootBijschrift");
     const vergrootSluiten = document.getElementById("vergrootSluiten");
 
-    document.querySelectorAll("figure[data-foto]").forEach((kaart) => {
-      kaart.addEventListener("click", () => {
-        vergrootFoto.src = kaart.getAttribute("data-foto");
-        vergrootBijschrift.textContent = kaart.getAttribute("data-bijschrift");
-        vergrootScherm.classList.add("open");
-      });
-    });
-
-    vergrootSluiten.addEventListener("click", () => {
-      vergrootScherm.classList.remove("open");
-    });
-
-    vergrootScherm.addEventListener("click", (e) => {
-      if (e.target === vergrootScherm) {
-        vergrootScherm.classList.remove("open");
-      }
+    
     });
     document.querySelectorAll("details").forEach((groep) => {
       const samenvatting = groep.querySelector("summary");

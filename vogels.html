@@ -534,14 +534,19 @@ document.querySelectorAll("details").forEach((groep) => {
     box.style.setProperty('display', 'none', 'important');
   }
 
-  figures.forEach((fig, i) => {
+  figures.forEach((fig) => {
     fig.style.cursor = 'pointer';
-    fig.addEventListener('click', (e) => {
-      e.preventDefault();
-      e.stopPropagation();
-      toon(i);
-    });
   });
+
+  document.addEventListener('click', (e) => {
+    const fig = e.target.closest('figure[data-foto]');
+    if (!fig) return;
+    const idx = figures.indexOf(fig);
+    if (idx === -1) return;
+    e.preventDefault();
+    e.stopPropagation();
+    toon(idx);
+  }, true);
 
   const btnVorige = document.getElementById('lb-vorige');
   const btnVolgende = document.getElementById('lb-volgende');

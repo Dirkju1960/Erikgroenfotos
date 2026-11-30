@@ -501,6 +501,7 @@ document.querySelectorAll("details").forEach((groep) => {
 <!-- Vergrotingsscherm -->
 <!-- Vergrotingsscherm -->
 <!-- Vergrotingsscherm met Vorige en Volgende -->
+<!-- Vergrotingsscherm met Vorige en Volgende -->
 <div id="lightbox" style="display:none;position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,0.9);justify-content:center;align-items:center;flex-direction:column;padding:20px;box-sizing:border-box;">
   <span id="lightbox-close" style="position:absolute;top:20px;right:30px;color:#fff;font-size:40px;cursor:pointer;line-height:1;">&times;</span>
   <div style="display:flex;align-items:center;gap:16px;max-width:96vw;">
@@ -512,6 +513,7 @@ document.querySelectorAll("details").forEach((groep) => {
 </div>
 
 <script>
+(function() {
   const lightbox = document.getElementById('lightbox');
   const lightboxImg = document.getElementById('lightbox-img');
   const lightboxCaption = document.getElementById('lightbox-caption');
@@ -519,67 +521,79 @@ document.querySelectorAll("details").forEach((groep) => {
   const prevBtn = document.getElementById('lightbox-prev');
   const nextBtn = document.getElementById('lightbox-next');
 
-  let huidigeLijst = [];
-  let huidigeIndex = 0;
+  let fotos = [];
+  let index = 0;
 
-  function leesItem(fig) {
-    const imgInFig = fig.querySelector('img');
-    return {
-      src: fig.getAttribute('data-foto') || (imgInFig ? imgInFig.src : ''),
-      caption: fig.getAttribute('data-bijschrift') || (imgInFig ? imgInFig.alt : '') || ''
-    };
+  function verzamelFotos(startElement) {
+    const map = startElement.closest('.gallery') || startElement.closest('details') || document;
+    const figureList = Array.from(map.querySelectorAll('figure'));
+    if (figureList.length > 0) {
+      return figureList.map(fig => {
+        const img = fig.querySelector('img');
+        return {
+          src: fig.getAttribute('data-foto') || (img ? img.getAttribute('src') : ''),
+          caption: fig.getAttribute('data-bijschrift') || (img ? img.getAttribute('alt') : '') || ''
+        };
+      }).filter(item => item.src);
+    }
+    const imgList = Array.from(map.querySelectorAll('img')).filter(img => img.id !== 'lightbox-img');
+    return imgList.map(img => ({
+      src: img.getAttribute('src'),
+      caption: img.getAttribute('alt') || ''
+    })).filter(item => item.src);
   }
 
-  function toonFoto(index) {
-    if (!huidigeLijst.length) return;
-    huidigeIndex = (index + huidigeLijst.length) % huidigeLijst.length;
-    const item = huidigeLijst[huidigeIndex];
-    if (!item || !item.src) return;
-    lightboxImg.src = item.src;
-    lightboxCaption.textContent = item.caption;
+  function toon(nieuweIndex) {
+    if (!fotos.length) return;
+    index = (nieuweIndex + fotos.length) % fotos.length;
+    lightboxImg.src = fotos[index].src;
+    lightboxCaption.textContent = fotos[index].caption;
     lightbox.style.display = 'flex';
   }
 
-  function closeLightbox() {
+  function sluit() {
     lightbox.style.display = 'none';
   }
 
-  document.addEventListener('click', (e) => {
-    const fig = e.target.closest('figure[data-foto]');
-    if (fig) {
+  document.addEventListener('click', function(e) {
+    if (e.target === prevBtn) {
       e.preventDefault();
-      const container = fig.closest('.gallery') || fig.parentElement || document;
-      const itemsInGroep = Array.from(container.querySelectorAll('figure[data-foto]'));
-      huidigeLijst = itemsInGroep.map(leesItem);
-      const startIndex = itemsInGroep.indexOf(fig);
-      toonFoto(startIndex >= 0 ? startIndex : 0);
+      e.stopPropagation();
+      toon(index - 1);
+      return;
+    }
+    if (e.target === nextBtn) {
+      e.preventDefault();
+      e.stopPropagation();
+      toon(index + 1);
+      return;
+    }
+    if (e.target === closeBtn || e.target === lightbox) {
+      e.preventDefault();
+      sluit();
+      return;
+    }
+
+    const fig = e.target.closest('figure');
+    const img = e.target.closest('img');
+    if ((fig || img) && (!img || img.id !== 'lightbox-img')) {
+      const doel = fig || img;
+      const lijst = verzamelFotos(doel);
+      if (!lijst.length) return;
+      const geklikteSrc = fig ? (fig.getAttribute('data-foto') || (img ? img.getAttribute('src') : '')) : img.getAttribute('src');
+      const gevonden = lijst.findIndex(item => item.src === geklikteSrc);
+      fotos = lijst;
+      toon(gevonden >= 0 ? gevonden : 0);
     }
   });
 
-  prevBtn.addEventListener('click', (e) => {
-    e.stopPropagation();
-    toonFoto(huidigeIndex - 1);
-  });
-
-  nextBtn.addEventListener('click', (e) => {
-    e.stopPropagation();
-    toonFoto(huidigeIndex + 1);
-  });
-
-  closeBtn.addEventListener('click', closeLightbox);
-
-  lightbox.addEventListener('click', (e) => {
-    if (e.target === lightbox) {
-      closeLightbox();
-    }
-  });
-
-  document.addEventListener('keydown', (e) => {
+  document.addEventListener('keydown', function(e) {
     if (lightbox.style.display !== 'flex') return;
-    if (e.key === 'ArrowLeft') toonFoto(huidigeIndex - 1);
-    if (e.key === 'ArrowRight') toonFoto(huidigeIndex + 1);
-    if (e.key === 'Escape') closeLightbox();
+    if (e.key === 'ArrowLeft') toon(index - 1);
+    if (e.key === 'ArrowRight') toon(index + 1);
+    if (e.key === 'Escape') sluit();
   });
+})();
 </script>
 </body>
 </html>

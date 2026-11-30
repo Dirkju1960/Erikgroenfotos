@@ -499,10 +499,11 @@ document.querySelectorAll("details").forEach((groep) => {
     });
   </script>
 <!-- Vergrotingsscherm -->
-<div id="lightbox" class="lightbox">
-  <span class="lightbox-close" id="lightbox-close">&times;</span>
-  <img class="lightbox-img" id="lightbox-img" src="" alt="">
-  <p class="lightbox-caption" id="lightbox-caption"></p>
+<!-- Vergrotingsscherm -->
+<div id="lightbox" style="display:none;position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,0.9);justify-content:center;align-items:center;flex-direction:column;padding:20px;box-sizing:border-box;">
+  <span id="lightbox-close" style="position:absolute;top:20px;right:30px;color:#fff;font-size:40px;cursor:pointer;line-height:1;">&times;</span>
+  <img id="lightbox-img" src="" alt="" style="max-width:92%;max-height:85vh;border-radius:4px;">
+  <p id="lightbox-caption" style="color:#fff;margin-top:12px;font-size:1rem;text-align:center;"></p>
 </div>
 
 <script>
@@ -522,7 +523,6 @@ document.querySelectorAll("details").forEach((groep) => {
     lightbox.style.display = 'none';
   }
 
-  // Werkt voor <figure data-foto="..."> én voor losse foto's met class="vogel-foto"
   document.addEventListener('click', (e) => {
     const fig = e.target.closest('figure[data-foto]');
     if (fig) {

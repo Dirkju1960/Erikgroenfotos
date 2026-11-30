@@ -527,11 +527,11 @@ document.querySelectorAll("details").forEach((groep) => {
     if (bijschrift) {
       bijschrift.textContent = fig.getAttribute('data-bijschrift') || '';
     }
-    box.style.display = 'flex';
+    box.style.setProperty('display', 'flex', 'important');
   }
 
   function sluit() {
-    box.style.display = 'none';
+    box.style.setProperty('display', 'none', 'important');
   }
 
   figures.forEach((fig, i) => {
@@ -547,9 +547,9 @@ document.querySelectorAll("details").forEach((groep) => {
   const btnVolgende = document.getElementById('lb-volgende');
   const btnSluit = document.getElementById('lb-sluit');
 
-  if (btnVorige) btnVorige.addEventListener('click', () => toon(index - 1));
-  if (btnVolgende) btnVolgende.addEventListener('click', () => toon(index + 1));
-  if (btnSluit) btnSluit.addEventListener('click', sluit);
+  if (btnVorige) btnVorige.addEventListener('click', (e) => { e.stopPropagation(); toon(index - 1); });
+  if (btnVolgende) btnVolgende.addEventListener('click', (e) => { e.stopPropagation(); toon(index + 1); });
+  if (btnSluit) btnSluit.addEventListener('click', (e) => { e.stopPropagation(); sluit(); });
 
   box.addEventListener('click', (e) => {
     if (e.target === box) sluit();

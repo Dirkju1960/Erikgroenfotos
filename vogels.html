@@ -522,9 +522,12 @@ document.querySelectorAll("details").forEach((groep) => {
   function toon(i) {
     index = (i + figures.length) % figures.length;
     const fig = figures[index];
-    img.src = fig.getAttribute('data-foto');
+    const fotoNaam = fig.getAttribute('data-foto') || '';
+    img.src = fotoNaam;
     img.alt = fig.getAttribute('data-bijschrift') || '';
-    bijschrift.textContent = fig.getAttribute('data-bijschrift') || '';
+    if (bijschrift) {
+      bijschrift.textContent = fig.getAttribute('data-bijschrift') || '';
+    }
     box.style.display = 'flex';
   }
 
@@ -536,13 +539,19 @@ document.querySelectorAll("details").forEach((groep) => {
     fig.style.cursor = 'pointer';
     fig.addEventListener('click', (e) => {
       e.preventDefault();
+      e.stopPropagation();
       toon(i);
     });
   });
 
-  document.getElementById('lb-vorige').addEventListener('click', () => toon(index - 1));
-  document.getElementById('lb-volgende').addEventListener('click', () => toon(index + 1));
-  document.getElementById('lb-sluit').addEventListener('click', sluit);
+  const btnVorige = document.getElementById('lb-vorige');
+  const btnVolgende = document.getElementById('lb-volgende');
+  const btnSluit = document.getElementById('lb-sluit');
+
+  if (btnVorige) btnVorige.addEventListener('click', () => toon(index - 1));
+  if (btnVolgende) btnVolgende.addEventListener('click', () => toon(index + 1));
+  if (btnSluit) btnSluit.addEventListener('click', sluit);
+
   box.addEventListener('click', (e) => {
     if (e.target === box) sluit();
   });

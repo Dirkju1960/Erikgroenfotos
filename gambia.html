@@ -72,7 +72,18 @@
       gap: 18px;
       padding: 16px 0 10px;
     }
+.rubrieken-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  align-items: start;
+}
 
+@media (max-width: 800px) {
+  .rubrieken-grid {
+    grid-template-columns: 1fr;
+  }
+}
     figure {
       margin: 0;
       border: 1px solid #D5D0C0;

@@ -292,54 +292,113 @@
   </div>
 
   <div class="vergroot-scherm" id="vergrootScherm">
-    <div class="vergroot-inhoud">
-      <img id="vergrootFoto" src="" alt="" />
-      <p class="vergroot-bijschrift" id="vergrootBijschrift"></p>
+  <div class="vergroot-inhoud">
+    <img id="vergrootFoto" src="" alt="" />
+    <p class="vergroot-bijschrift" id="vergrootBijschrift"></p>
+    <div style="display: flex; gap: 10px; justify-content: center; margin-top: 12px; flex-wrap: wrap;">
+      <button type="button" id="vergrootVorige">Vorige</button>
+      <button type="button" id="vergrootVolgende">Volgende</button>
       <button type="button" class="vergroot-sluiten" id="vergrootSluiten">Sluiten</button>
     </div>
   </div>
+</div>
 
-  <script>
+<script>
+  (function () {
     const vergrootScherm = document.getElementById("vergrootScherm");
     const vergrootFoto = document.getElementById("vergrootFoto");
     const vergrootBijschrift = document.getElementById("vergrootBijschrift");
     const vergrootSluiten = document.getElementById("vergrootSluiten");
+    const vergrootVorige = document.getElementById("vergrootVorige");
+    const vergrootVolgende = document.getElementById("vergrootVolgende");
+
+    let galerijFotos = [];
+    let huidigeIndex = 0;
+
+    function toonFoto(index) {
+      if (!galerijFotos.length) return;
+      huidigeIndex = (index + galerijFotos.length) % galerijFotos.length;
+      const item = galerijFotos[huidigeIndex];
+      vergrootFoto.src = item.src;
+      vergrootFoto.alt = item.caption;
+      vergrootBijschrift.textContent = item.caption;
+      vergrootScherm.classList.add("open");
+    }
+
+    function sluitScherm() {
+      vergrootScherm.classList.remove("open");
+    }
 
     document.querySelectorAll("figure[data-foto]").forEach((kaart) => {
       kaart.addEventListener("click", () => {
-        vergrootFoto.src = kaart.getAttribute("data-foto");
-        vergrootBijschrift.textContent = kaart.getAttribute("data-bijschrift");
-        vergrootScherm.classList.add("open");
+        const map = kaart.closest(".gallery") || document;
+        const figuren = Array.from(map.querySelectorAll("figure[data-foto]"));
+
+        galerijFotos = figuren.map((fig) => {
+          const img = fig.querySelector("img");
+          return {
+            src: fig.getAttribute("data-foto") || (img ? img.getAttribute("src") : ""),
+            caption:
+              fig.getAttribute("data-bijschrift") ||
+              (fig.querySelector("figcaption") ? fig.querySelector("figcaption").textContent.trim() : "")
+          };
+        }).filter((f) => f.src);
+
+        const gekozenSrc = kaart.getAttribute("data-foto");
+        const startIndex = galerijFotos.findIndex((f) => f.src === gekozenSrc);
+        toonFoto(startIndex >= 0 ? startIndex : 0);
       });
     });
 
-    vergrootSluiten.addEventListener("click", () => {
-      vergrootScherm.classList.remove("open");
-    });
+    if (vergrootVorige) {
+      vergrootVorige.addEventListener("click", (e) => {
+        e.stopPropagation();
+        toonFoto(huidigeIndex - 1);
+      });
+    }
 
-    vergrootScherm.addEventListener("click", (e) => {
-      if (e.target === vergrootScherm) {
-        vergrootScherm.classList.remove("open");
-      }
-    });
-  </script>
-    </script>
+    if (vergrootVolgende) {
+      vergrootVolgende.addEventListener("click", (e) => {
+        e.stopPropagation();
+        toonFoto(huidigeIndex + 1);
+      });
+    }
 
-  <script>
-    document.addEventListener("DOMContentLoaded", function () {
-      document.querySelectorAll("details").forEach(function (detail) {
-        const summary = detail.querySelector("summary");
-        const aantal = detail.querySelectorAll(".gallery figure").length;
+    if (vergrootSluiten) {
+      vergrootSluiten.addEventListener("click", sluitScherm);
+    }
 
-        if (summary && aantal > 0) {
-          const teller = document.createElement("span");
-          teller.className = "fototeller";
-          teller.textContent = " (" + aantal + ")";
-          summary.appendChild(teller);
+    if (vergrootScherm) {
+      vergrootScherm.addEventListener("click", (e) => {
+        if (e.target === vergrootScherm) {
+          sluitScherm();
         }
       });
+    }
+
+    document.addEventListener("keydown", (e) => {
+      if (!vergrootScherm || !vergrootScherm.classList.contains("open")) return;
+      if (e.key === "ArrowLeft") toonFoto(huidigeIndex - 1);
+      if (e.key === "ArrowRight") toonFoto(huidigeIndex + 1);
+      if (e.key === "Escape") sluitScherm();
     });
-  </script>
-</body>
+  })();
+</script>
+
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    document.querySelectorAll("details").forEach(function (detail) {
+      const summary = detail.querySelector("summary");
+      const aantal = detail.querySelectorAll(".gallery figure").length;
+
+      if (summary && aantal > 0) {
+        const teller = document.createElement("span");
+        teller.className = "fototeller";
+        teller.textContent = " (" + aantal + ")";
+        summary.appendChild(teller);
+      }
+    });
+  });
+</script>
 </body>
 </html>

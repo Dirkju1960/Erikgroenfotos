@@ -1,3 +1,5 @@
+dus
+
 <!DOCTYPE html>
 <html lang="nl">
 <head>
@@ -251,5 +253,23 @@
       });
     })();
   </script>
+  </script>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      document.querySelectorAll("details").forEach(function (detail) {
+        const summary = detail.querySelector("summary");
+        const aantal = detail.querySelectorAll(".gallery figure").length;
+
+        if (summary && aantal > 0) {
+          const teller = document.createElement("span");
+          teller.className = "fototeller";
+          teller.textContent = " (" + aantal + ")";
+          summary.appendChild(teller);
+        }
+      });
+    });
+  </script>
+</body>
 </body>
 </html>

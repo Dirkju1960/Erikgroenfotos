@@ -52,7 +52,8 @@ details:(:has(img)) summary {
 }
 
 .foto-teller {
-  opacity: 0.7;
+  color: #9e3b24;
+  opacity: 1;
   font-weight: normal;
   margin-left: 0.25rem;
 }

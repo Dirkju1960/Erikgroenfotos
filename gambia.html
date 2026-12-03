@@ -77,23 +77,22 @@
 }
     
 
-.gambia-kolommen .gallery {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 18px;
-  padding: 16px 0 10px;
-}
-
-.gambia-kolommen .gallery figure {
-  flex: 1 1 240px;
-  max-width: 320px;
-  margin: 0;
-}
 .gambia-kolommen {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 16px;
   align-items: start;
+}
+
+.gambia-kolommen > details.open-breed {
+  grid-column: 1 / -1;
+}
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 18px;
+  padding: 16px 0 10px;
 }
 @media (max-width: 800px) {
   .gambia-kolommen {

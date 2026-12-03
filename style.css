@@ -179,5 +179,8 @@ img {
   cursor: pointer;
   line-height: 1;
 }
-  
+  summary .fototeller {
+  color: #9e3b24;
+  opacity: 1;
+}
 

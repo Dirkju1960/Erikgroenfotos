@@ -11,13 +11,14 @@
       margin: 0 auto;
       padding: 24px 16px;
     }
-    .terug-link {
-      display: inline-block;
-      margin-bottom: 16px;
-      text-decoration: none;
+    .site-top {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 20px 16px 8px 16px;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.12);
     }
-    .terug-link:hover {
-      text-decoration: underline;
+    .site-top a {
+      text-decoration: none;
     }
     .dieren-galerij {
       display: grid;
@@ -56,7 +57,7 @@
     }
     .lightbox-overlay img {
       max-width: 92vw;
-      max-height: 80vh;
+      max-height: 72vh;
       object-fit: contain;
     }
     .lightbox-bijschrift {
@@ -64,24 +65,39 @@
       margin-top: 12px;
       text-align: center;
     }
+    .lightbox-nav {
+      display: flex;
+      gap: 16px;
+      margin-top: 14px;
+    }
+    .lightbox-nav button,
+    .lightbox-sluit {
+      background: rgba(255, 255, 255, 0.1);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.5);
+      font-size: 1rem;
+      padding: 8px 16px;
+      cursor: pointer;
+    }
+    .lightbox-nav button:hover,
+    .lightbox-sluit:hover {
+      background: rgba(255, 255, 255, 0.22);
+    }
     .lightbox-sluit {
       position: fixed;
       top: 18px;
       right: 24px;
-      background: transparent;
-      color: #ffffff;
-      border: 1px solid rgba(255, 255, 255, 0.5);
-      font-size: 1.1rem;
       padding: 6px 12px;
-      cursor: pointer;
     }
   </style>
 </head>
 <body>
-  <main>
-    <a class="terug-link" href="index.html">← Terug naar homepage</a>
-    <h1>Dieren</h1>
+  <header class="site-top">
+    <a href="index.html"><strong>Erik Groen Foto's</strong></a>
+    <h2>Dieren</h2>
+  </header>
 
+  <main>
     <div class="dieren-galerij">
       <figure data-foto="WOLF1.jpg" data-bijschrift="Wolf (Canis lupus) - Grey Wolf">
         <img src="WOLF1.jpg" alt="Wolf (Canis lupus) - Grey Wolf" />
@@ -106,25 +122,38 @@
     <button class="lightbox-sluit" type="button" id="sluitLightbox">✕ Sluiten</button>
     <img id="lightboxImg" src="" alt="" />
     <div class="lightbox-bijschrift" id="lightboxBijschrift"></div>
+    <div class="lightbox-nav">
+      <button type="button" id="vorigeFoto">← Vorige</button>
+      <button type="button" id="volgendeFoto">Volgende →</button>
+    </div>
   </div>
 
   <script>
     (function () {
+      const figures = Array.from(document.querySelectorAll(".dieren-galerij figure"));
       const overlay = document.getElementById("dierenLightbox");
       const lbImg = document.getElementById("lightboxImg");
       const lbBijschrift = document.getElementById("lightboxBijschrift");
       const sluitKnop = document.getElementById("sluitLightbox");
+      const vorigeKnop = document.getElementById("vorigeFoto");
+      const volgendeKnop = document.getElementById("volgendeFoto");
+      let huidigeIndex = 0;
 
-      document.querySelectorAll(".dieren-galerij figure").forEach((fig) => {
-        fig.addEventListener("click", () => {
-          const bron = fig.getAttribute("data-foto") || fig.querySelector("img").getAttribute("src");
-          const tekst = fig.getAttribute("data-bijschrift") || fig.querySelector("figcaption").textContent;
-          lbImg.src = bron;
-          lbImg.alt = tekst;
-          lbBijschrift.textContent = tekst;
-          overlay.classList.add("open");
-          overlay.setAttribute("aria-hidden", "false");
-        });
+      function toonFoto(index) {
+        if (!figures.length) return;
+        huidigeIndex = (index + figures.length) % figures.length;
+        const fig = figures[huidigeIndex];
+        const bron = fig.getAttribute("data-foto") || fig.querySelector("img").getAttribute("src");
+        const tekst = fig.getAttribute("data-bijschrift") || fig.querySelector("figcaption").textContent;
+        lbImg.src = bron;
+        lbImg.alt = tekst;
+        lbBijschrift.textContent = tekst;
+        overlay.classList.add("open");
+        overlay.setAttribute("aria-hidden", "false");
+      }
+
+      figures.forEach((fig, idx) => {
+        fig.addEventListener("click", () => toonFoto(idx));
       });
 
       function sluit() {
@@ -133,12 +162,25 @@
         lbImg.src = "";
       }
 
+      vorigeKnop.addEventListener("click", (e) => {
+        e.stopPropagation();
+        toonFoto(huidigeIndex - 1);
+      });
+
+      volgendeKnop.addEventListener("click", (e) => {
+        e.stopPropagation();
+        toonFoto(huidigeIndex + 1);
+      });
+
       sluitKnop.addEventListener("click", sluit);
       overlay.addEventListener("click", (e) => {
         if (e.target === overlay) sluit();
       });
       document.addEventListener("keydown", (e) => {
+        if (!overlay.classList.contains("open")) return;
         if (e.key === "Escape") sluit();
+        if (e.key === "ArrowLeft") toonFoto(huidigeIndex - 1);
+        if (e.key === "ArrowRight") toonFoto(huidigeIndex + 1);
       });
     })();
   </script>

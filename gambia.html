@@ -79,9 +79,18 @@
 
 .gambia-kolommen {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(5, 1fr);
   gap: 16px;
-  align-items: start;
+  align-items: stretch;
+}
+
+.gambia-kolommen > details {
+  display: flex;
+  flex-direction: column;
+}
+
+.gambia-kolommen > details > summary {
+  flex: 1;
 }
 
 .gambia-kolommen > details.open-breed {

@@ -1081,5 +1081,59 @@
       });
     });
   </script>
+  <script>
+document.addEventListener("DOMContentLoaded", function () {
+  const input = document.getElementById("gambiaZoek");
+  const status = document.getElementById("gambiaZoekStatus");
+  if (!input) return;
+
+  const detailsLijst = Array.from(document.querySelectorAll(".gambia-kolommen > details, details"));
+  const uniekeDetails = Array.from(new Set(detailsLijst));
+
+  input.addEventListener("input", function () {
+    const zoek = input.value.trim().toLowerCase();
+    let totaalTreffers = 0;
+
+    uniekeDetails.forEach(function (detail) {
+      const figures = Array.from(detail.querySelectorAll("figure"));
+      if (figures.length === 0) {
+        const tekst = detail.textContent.toLowerCase();
+        const match = !zoek || tekst.includes(zoek);
+        detail.style.display = match ? "" : "none";
+        return;
+      }
+
+      let rubriekTreffers = 0;
+      figures.forEach(function (fig) {
+        const tekst = fig.textContent.toLowerCase() + " " + (fig.dataset.bijschrift || "").toLowerCase();
+        const match = !zoek || tekst.includes(zoek);
+        fig.style.display = match ? "" : "none";
+        if (match) rubriekTreffers++;
+      });
+
+      const summaryTekst = (detail.querySelector("summary")?.textContent || "").toLowerCase();
+      const zichtbaar = !zoek || rubriekTreffers > 0 || summaryTekst.includes(zoek);
+      detail.style.display = zichtbaar ? "" : "none";
+
+      if (zoek && rubriekTreffers > 0) {
+        detail.open = true;
+        totaalTreffers += rubriekTreffers;
+      } else if (!zoek) {
+        detail.open = false;
+      }
+    });
+
+    if (!status) return;
+    if (!zoek) {
+      status.textContent = "";
+    } else if (totaalTreffers === 0) {
+      status.textContent = "Geen foto's gevonden";
+    } else {
+      status.textContent = totaalTreffers + " treffer(s)";
+    }
+  });
+});
+</script>
+
 </body>
 </html>

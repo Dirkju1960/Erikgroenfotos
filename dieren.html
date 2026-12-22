@@ -36,6 +36,45 @@
       margin-top: 8px;
       text-align: center;
     }
+        details {
+      margin: 1rem 0;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.12);
+      padding-bottom: 0.75rem;
+    }
+
+    summary {
+      cursor: pointer;
+      font-weight: 600;
+      padding: 0.4rem 0;
+    }
+
+    details .gallery {
+      margin-top: 0.75rem;
+    }
+
+    .zoekbalk-wrap {
+      display: flex;
+      gap: 0.5rem;
+      align-items: center;
+      flex-wrap: wrap;
+      margin: 1rem 0 1.5rem;
+    }
+
+    #dierenZoek {
+      flex: 1 1 240px;
+      padding: 0.55rem 0.75rem;
+      font-size: 1rem;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      white-space: nowrap;
+    }
+
     .lightbox-overlay {
       display: none;
       position: fixed;

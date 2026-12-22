@@ -36,36 +36,57 @@
       margin-top: 8px;
       text-align: center;
     }
-        details {
-      margin: 1rem 0;
-      border-bottom: 1px solid rgba(0, 0, 0, 0.12);
-      padding-bottom: 0.75rem;
-    }
-
-    summary {
-      cursor: pointer;
-      font-weight: 600;
-      padding: 0.4rem 0;
-    }
-
-    details .gallery {
-      margin-top: 0.75rem;
+            main {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 0 24px 48px;
     }
 
     .zoekbalk-wrap {
       display: flex;
-      gap: 0.5rem;
       align-items: center;
-      flex-wrap: wrap;
-      margin: 1rem 0 1.5rem;
+      gap: 12px;
+      margin: 18px 0 28px;
     }
 
     #dierenZoek {
-      flex: 1 1 240px;
-      padding: 0.55rem 0.75rem;
-      font-size: 1rem;
+      width: 360px;
+      max-width: 100%;
+      padding: 10px 16px;
+      font-size: 15px;
+      border: 1px solid rgba(0, 0, 0, 0.16);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.55);
     }
 
+    #dierenZoekTeller {
+      font-size: 14px;
+      opacity: 0.75;
+    }
+
+    details {
+      margin: 0;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.14);
+    }
+
+    details:first-of-type {
+      border-top: 1px solid rgba(0, 0, 0, 0.14);
+    }
+
+    summary {
+      list-style: none;
+      cursor: pointer;
+      font-size: 19px;
+      padding: 18px 4px;
+    }
+
+    summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details .gallery {
+      margin: 4px 0 24px;
+    }
     .sr-only {
       position: absolute;
       width: 1px;
@@ -74,6 +95,7 @@
       clip: rect(0 0 0 0);
       white-space: nowrap;
     }
+
 
     .lightbox-overlay {
       display: none;

@@ -345,7 +345,6 @@
 
   const detailsLijst = Array.from(document.querySelectorAll("main details"));
   const figureLijst = Array.from(document.querySelectorAll(".gallery figure"));
-  const origineelOpen = new Map(detailsLijst.map(d => [d, d.hasAttribute("open")]));
 
   function filterDieren() {
     const query = input.value.trim().toLowerCase();
@@ -369,10 +368,8 @@
         .some(fig => fig.style.display !== "none");
 
       if (!query) {
-  details.style.display = "";
-  details.removeAttribute("open");
-}
-
+        details.style.display = "";
+        details.removeAttribute("open");
       } else {
         details.style.display = heeftMatch ? "" : "none";
         if (heeftMatch) details.setAttribute("open", "");
@@ -392,15 +389,15 @@
     filterDieren();
     input.focus();
   });
-})();
-        window.addEventListener("pageshow", () => {
-  const input = document.getElementById("dierenZoek");
-  if (!input || !input.value.trim()) {
-    document.querySelectorAll("main details").forEach(d => d.removeAttribute("open"));
-  }
-});
 
+  window.addEventListener("pageshow", () => {
+    if (!input.value.trim()) {
+      detailsLijst.forEach(d => d.removeAttribute("open"));
+    }
+  });
+})();
 </script>
+
 
 </body>
 </html>

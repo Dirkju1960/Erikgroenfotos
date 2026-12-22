@@ -395,6 +395,13 @@
     input.focus();
   });
 })();
+        window.addEventListener("pageshow", () => {
+  const input = document.getElementById("dierenZoek");
+  if (!input || !input.value.trim()) {
+    document.querySelectorAll("main details").forEach(d => d.removeAttribute("open"));
+  }
+});
+
 </script>
 
 </body>

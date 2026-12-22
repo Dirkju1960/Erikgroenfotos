@@ -133,10 +133,20 @@
     </nav>
   </header>
 
-  <main>
-    <h2>Dieren</h2>
+  
 <main>
   <h2>Dieren</h2>
+<div class="zoekbalk-wrap">
+  <label for="dierenZoek" class="sr-only">Zoek op diersoort</label>
+  <input
+    type="search"
+    id="dierenZoek"
+    placeholder="Zoek op naam (NL, EN, Latijn)..."
+    autocomplete="off"
+  />
+  <button type="button" id="dierenZoekWis">Wissen</button>
+  <span id="dierenZoekTeller" aria-live="polite"></span>
+</div>
 
   <details open>
     <summary>Zoogdieren – Mammals</summary>
@@ -296,5 +306,66 @@
       });
     })();
   </script>
+      <script>
+(function () {
+  const input = document.getElementById("dierenZoek");
+  const wisKnop = document.getElementById("dierenZoekWis");
+  const teller = document.getElementById("dierenZoekTeller");
+  if (!input) return;
+
+  const detailsLijst = Array.from(document.querySelectorAll("main details"));
+  const figureLijst = Array.from(document.querySelectorAll(".gallery figure"));
+  const origineelOpen = new Map(detailsLijst.map(d => [d, d.hasAttribute("open")]));
+
+  function filterDieren() {
+    const query = input.value.trim().toLowerCase();
+    let zichtbaarAantal = 0;
+
+    figureLijst.forEach(fig => {
+      const tekst = [
+        fig.dataset.bijschrift || "",
+        fig.dataset.foto || "",
+        fig.querySelector("figcaption")?.textContent || "",
+        fig.querySelector("img")?.alt || ""
+      ].join(" ").toLowerCase();
+
+      const match = !query || tekst.includes(query);
+      fig.style.display = match ? "" : "none";
+      if (match) zichtbaarAantal++;
+    });
+
+    detailsLijst.forEach(details => {
+      const heeftMatch = Array.from(details.querySelectorAll(".gallery figure"))
+        .some(fig => fig.style.display !== "none");
+
+      if (!query) {
+        details.style.display = "";
+        if (origineelOpen.get(details)) {
+          details.setAttribute("open", "");
+        } else {
+          details.removeAttribute("open");
+        }
+      } else {
+        details.style.display = heeftMatch ? "" : "none";
+        if (heeftMatch) details.setAttribute("open", "");
+      }
+    });
+
+    if (teller) {
+      teller.textContent = query
+        ? `${zichtbaarAantal} ${zichtbaarAantal === 1 ? "foto" : "foto's"} gevonden`
+        : "";
+    }
+  }
+
+  input.addEventListener("input", filterDieren);
+  wisKnop?.addEventListener("click", () => {
+    input.value = "";
+    filterDieren();
+    input.focus();
+  });
+})();
+</script>
+
 </body>
 </html>

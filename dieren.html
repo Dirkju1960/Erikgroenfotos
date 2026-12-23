@@ -291,8 +291,10 @@
       const volgendeKnop = document.getElementById("volgendeFoto");
       let huidigeIndex = 0;
 
-         function toonFoto(index) {
-      const zichtbaar = figures.filter(fig => fig.style.display !== "none");
+       let actieveGroep = figures;
+
+    function toonFoto(index) {
+      const zichtbaar = actieveGroep.filter(fig => fig.style.display !== "none");
       if (!zichtbaar.length) return;
       huidigeIndex = (index + zichtbaar.length) % zichtbaar.length;
       const fig = zichtbaar[huidigeIndex];
@@ -305,14 +307,16 @@
       overlay.setAttribute("aria-hidden", "false");
     }
 
-
-          figures.forEach((fig) => {
+    figures.forEach((fig) => {
       fig.addEventListener("click", () => {
-        const zichtbaar = figures.filter(f => f.style.display !== "none");
+        const container = fig.closest(".gallery") || document;
+        actieveGroep = Array.from(container.querySelectorAll("figure"));
+        const zichtbaar = actieveGroep.filter(f => f.style.display !== "none");
         const idx = zichtbaar.indexOf(fig);
         toonFoto(idx >= 0 ? idx : 0);
       });
     });
+
 
 
       function sluit() {

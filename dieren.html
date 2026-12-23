@@ -291,22 +291,29 @@
       const volgendeKnop = document.getElementById("volgendeFoto");
       let huidigeIndex = 0;
 
-      function toonFoto(index) {
-        if (!figures.length) return;
-        huidigeIndex = (index + figures.length) % figures.length;
-        const fig = figures[huidigeIndex];
-        const bron = fig.getAttribute("data-foto") || fig.querySelector("img").getAttribute("src");
-        const tekst = fig.getAttribute("data-bijschrift") || fig.querySelector("figcaption").textContent;
-        lbImg.src = bron;
-        lbImg.alt = tekst;
-        lbBijschrift.textContent = tekst;
-        overlay.classList.add("open");
-        overlay.setAttribute("aria-hidden", "false");
-      }
+         function toonFoto(index) {
+      const zichtbaar = figures.filter(fig => fig.style.display !== "none");
+      if (!zichtbaar.length) return;
+      huidigeIndex = (index + zichtbaar.length) % zichtbaar.length;
+      const fig = zichtbaar[huidigeIndex];
+      const bron = fig.getAttribute("data-foto") || fig.querySelector("img").getAttribute("src");
+      const tekst = fig.getAttribute("data-bijschrift") || fig.querySelector("figcaption").textContent;
+      lbImg.src = bron;
+      lbImg.alt = tekst;
+      lbBijschrift.textContent = tekst;
+      overlay.classList.add("open");
+      overlay.setAttribute("aria-hidden", "false");
+    }
 
-      figures.forEach((fig, idx) => {
-        fig.addEventListener("click", () => toonFoto(idx));
+
+          figures.forEach((fig) => {
+      fig.addEventListener("click", () => {
+        const zichtbaar = figures.filter(f => f.style.display !== "none");
+        const idx = zichtbaar.indexOf(fig);
+        toonFoto(idx >= 0 ? idx : 0);
       });
+    });
+
 
       function sluit() {
         overlay.classList.remove("open");

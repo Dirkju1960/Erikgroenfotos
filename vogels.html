@@ -120,6 +120,30 @@ figure.staand img {
       break-inside: avoid;
       margin: 0 0 18px;
     }
+    html {
+  scroll-behavior: smooth;
+}
+
+.terug-omhoog {
+  display: inline-block;
+  margin-top: 14px;
+  padding: 6px 12px;
+  font-size: 0.9rem;
+  text-decoration: none;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  background: #fff;
+  color: inherit;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+
+.terug-omhoog.zichtbaar {
+  opacity: 1;
+  pointer-events: auto;
+}
+
   </style>
 </head>
 </head>
@@ -1016,6 +1040,47 @@ document.addEventListener("DOMContentLoaded", function () {
     }
   });
 });
+</script>
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    document.querySelectorAll(".gallery").forEach((gallery, i) => {
+      const houder = gallery.closest("details, section, article") || gallery.parentElement;
+      if (!houder) return;
+
+      if (!houder.id) houder.id = `groep-${i + 1}`;
+
+      const knop = document.createElement("a");
+      knop.className = "terug-omhoog";
+      knop.href = `#${houder.id}`;
+      knop.textContent = "↑ Terug naar boven";
+      gallery.insertAdjacentElement("afterend", knop);
+
+      const fotos = gallery.querySelectorAll("figure");
+      const laatsteFoto = fotos[fotos.length - 1];
+      if (!laatsteFoto) return;
+
+      const isOpen = () => (houder.tagName === "DETAILS" ? houder.open : true);
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (!isOpen()) {
+            knop.classList.remove("zichtbaar");
+            return;
+          }
+          const inOfVoorbijBeeld = entry.isIntersecting || entry.boundingClientRect.top < 0;
+          knop.classList.toggle("zichtbaar", inOfVoorbijBeeld);
+        });
+      }, { threshold: 0.1 });
+
+      observer.observe(laatsteFoto);
+
+      if (houder.tagName === "DETAILS") {
+        houder.addEventListener("toggle", () => {
+          if (!houder.open) knop.classList.remove("zichtbaar");
+        });
+      }
+    });
+  });
 </script>
 
 </body>

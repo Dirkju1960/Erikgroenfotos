@@ -55,6 +55,34 @@
       font-style: italic;
       color: #435847;
     }
+    .recent {
+  margin-top: 32px;
+}
+
+.recent-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.recent-kaart {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+}
+
+.recent-kaart span {
+  display: block;
+  margin-top: 8px;
+  font-size: 0.95rem;
+}
+
+@media (max-width: 700px) {
+  .recent-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
   </style>
 </head>
 <body>
@@ -73,6 +101,31 @@
     <img src="MANDARIJNEEND.jpg" alt="Mandarijneend paartje op een boomstam">
     <figcaption>Mandarijneend (Aix galericulata) — paartje</figcaption>
   </figure>
+  <main>
+  <figure class="hero-foto">
+    <img src="MANDARIJNEEND.jpg" alt="Mandarijneend paartje op een boomstam">
+    <figcaption>Mandarijneend (Aix galericulata) — paartje</figcaption>
+  </figure>
+
+  <section class="recent">
+    <h2>Onlangs toegevoegd</h2>
+    <div class="recent-grid">
+      <a class="recent-kaart" href="vogels.html">
+        <img src="MANDARIJNEEND.jpg" alt="Mandarijneend paartje">
+        <span>Mandarijneend — Vogels</span>
+      </a>
+      <a class="recent-kaart" href="gambia.html">
+        <img src="PAD-NAAR-GAMBIA-FOTO.jpg" alt="Soort uit Gambia">
+        <span>Soortnaam — Gambia</span>
+      </a>
+      <a class="recent-kaart" href="dieren.html">
+        <img src="PAD-NAAR-DIEREN-FOTO.jpg" alt="Boommarter">
+        <span>Boommarter — Dieren</span>
+      </a>
+    </div>
+  </section>
+</main>
+
 </main>
 
   

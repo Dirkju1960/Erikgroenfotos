@@ -220,6 +220,26 @@
   opacity: 1;
   pointer-events: auto;
 }
+.vergroot-inhoud {
+  max-width: 96vw;
+  max-height: 96vh;
+  padding: 8px;
+  box-sizing: border-box;
+}
+
+.vergroot-inhoud img {
+  max-width: 100%;
+  max-height: 85vh;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  display: block;
+  margin: 0 auto;
+}
+
+.vergroot-bijschrift {
+  margin: 8px 0 6px;
+}
 
   </style>
 </head>
@@ -1211,7 +1231,7 @@
     <div class="vergroot-inhoud">
       <img id="vergrootFoto" src="" alt="" />
       <p class="vergroot-bijschrift" id="vergrootBijschrift"></p>
-      <div style="display: flex; gap: 10px; justify-content: center; margin-top: 12px; flex-wrap: wrap;">
+      <div style="display: flex; gap: 10px; justify-content: center; margin-top: 6px; flex-wrap: wrap;">
         <button type="button" class="vergroot-sluiten" id="vergrootVorige">Vorige</button>
         <button type="button" class="vergroot-sluiten" id="vergrootVolgende">Volgende</button>
         <button type="button" class="vergroot-sluiten" id="vergrootSluiten">Sluiten</button>

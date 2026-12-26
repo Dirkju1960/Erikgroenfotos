@@ -991,6 +991,20 @@ figure.staand img {
     if (e.key === "Escape") sluitScherm();
   });
 })();
+  const gewensteFoto = new URLSearchParams(window.location.search).get("foto");
+if (gewensteFoto) {
+  const doel = gewensteFoto.toLowerCase();
+  const gevangen = fotos.findIndex(function (item) {
+    return (item.src || "").toLowerCase().endsWith(doel);
+  });
+  if (gevangen !== -1) {
+    const img = document.querySelector('img[src$="' + gewensteFoto + '"]');
+    const details = img ? img.closest("details") : null;
+    if (details) details.open = true;
+    toonFoto(gevangen);
+  }
+}
+
 </script>
 
   <script>

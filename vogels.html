@@ -1105,6 +1105,15 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   });
 </script>
+<script>
+  if (window.location.hash) {
+    const doel = document.querySelector(window.location.hash);
+    if (doel && doel.tagName === "DETAILS") {
+      doel.open = true;
+      doel.scrollIntoView();
+    }
+  }
+</script>
 
 </body>
 </html>

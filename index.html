@@ -155,6 +155,12 @@
       fotoEl.alt = titel;
       titelEl.textContent = titel;
       rubriekLink.href = rubriek;
+            rubriekLink.onclick = function (e) {
+        e.stopPropagation();
+        window.location.href = rubriek;
+        return false;
+      };
+
       scherm.style.display = "flex";
     });
   });

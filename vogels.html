@@ -990,7 +990,6 @@ figure.staand img {
     if (e.key === "ArrowRight") toonFoto(index + 1);
     if (e.key === "Escape") sluitScherm();
   });
-})();
   const gewensteFoto = new URLSearchParams(window.location.search).get("foto");
 if (gewensteFoto) {
   const doel = gewensteFoto.toLowerCase();
@@ -1004,6 +1003,8 @@ if (gewensteFoto) {
     toonFoto(gevangen);
   }
 }
+})();
+  
 
 </script>
 

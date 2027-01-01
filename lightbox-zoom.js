@@ -2,6 +2,7 @@
   const stijlen = document.createElement("style");
   stijlen.textContent = `
     #homeVergrootFoto,
+    #lightboxImg,
     [id^="vergrootFoto"] {
       cursor: zoom-in;
     }
@@ -23,10 +24,6 @@
   `;
   document.head.appendChild(stijlen);
 
-  function vindActieveFoto() {
-    return document.querySelector("#homeVergrootFoto, [id^='vergrootFoto']");
-  }
-
   function zetUit() {
     document.querySelectorAll(".foto-schermvullend").forEach((img) => {
       img.classList.remove("foto-schermvullend");
@@ -35,45 +32,47 @@
 
   document.addEventListener("click", function (e) {
     const doel = e.target;
-    if (!doel || doel.tagName !== "IMG") return;
+    if (!doel) return;
 
-    const isLightboxFoto =
-      doel.id === "homeVergrootFoto" || doel.id.startsWith("vergrootFoto");
+    if (doel.tagName === "IMG") {
+      const isLightboxFoto =
+        doel.id === "homeVergrootFoto" ||
+        doel.id === "lightboxImg" ||
+        doel.id.startsWith("vergrootFoto");
 
-    if (isLightboxFoto) {
-      e.stopPropagation();
-      doel.classList.toggle("foto-schermvullend");
-      return;
-    }
-
-    if (
-      doel.closest("button") ||
-      doel.id.includes("Sluiten") ||
-      doel.id.includes("Vorige") ||
-      doel.id.includes("Volgende")
-    ) {
-      zetUit();
-    }
-  });
-
-  document.addEventListener("click", function (e) {
-    if (
-      e.target &&
-      (e.target.id.includes("Sluiten") ||
-        e.target.id.includes("Vorige") ||
-        e.target.id.includes("Volgende"))
-    ) {
-      zetUit();
-    }
-  });
-
-  document.addEventListener("keydown", function (e) {
-    if (e.key === "Escape") {
-      const actief = document.querySelector(".foto-schermvullend");
-      if (actief) {
-        e.stopImmediatePropagation();
-        actief.classList.remove("foto-schermvullend");
+      if (isLightboxFoto) {
+        e.stopPropagation();
+        doel.classList.toggle("foto-schermvullend");
+        return;
       }
     }
-  }, true);
+
+    const knop = doel.closest("button");
+    const knopId = (knop && knop.id) || doel.id || "";
+    if (
+      knopId.includes("Sluiten") ||
+      knopId.includes("Vorige") ||
+      knopId.includes("Volgende") ||
+      knopId.includes("sluit") ||
+      knopId.includes("vorige") ||
+      knopId.includes("volgende")
+    ) {
+      zetUit();
+    }
+  });
+
+  document.addEventListener(
+    "keydown",
+    function (e) {
+      if (e.key === "Escape") {
+        const actief = document.querySelector(".foto-schermvullend");
+        if (actief) {
+          e.stopImmediatePropagation();
+          actief.classList.remove("foto-schermvullend");
+        }
+      }
+    },
+    true
+  );
 })();
+

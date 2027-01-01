@@ -159,13 +159,28 @@
     });
   });
 
+  
+    let isVolledig = false;
+
+  function resetVolledig() {
+    isVolledig = false;
+    fotoEl.classList.remove("is-volledig");
+  }
+
   function sluit() {
+    resetVolledig();
     scherm.style.display = "none";
     fotoEl.src = "";
   }
 
+  fotoEl.addEventListener("click", function (e) {
+    e.stopPropagation();
+    isVolledig = !isVolledig;
+    fotoEl.classList.toggle("is-volledig", isVolledig);
+  });
+
   sluitKnop.addEventListener("click", sluit);
-    rubriekLink.addEventListener("click", function (e) {
+  rubriekLink.addEventListener("click", function (e) {
     e.stopPropagation();
   });
 
@@ -173,8 +188,15 @@
     if (e.target === scherm) sluit();
   });
   document.addEventListener("keydown", function (e) {
-    if (e.key === "Escape" && scherm.style.display === "flex") sluit();
+    if (e.key === "Escape" && scherm.style.display === "flex") {
+      if (isVolledig) {
+        resetVolledig();
+      } else {
+        sluit();
+      }
+    }
   });
+
 })();
 </script>
 

@@ -199,6 +199,23 @@
 
 })();
 </script>
+<style>
+  #homeVergrootFoto { cursor: zoom-in; }
+  #homeVergrootFoto.is-volledig {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    max-width: 100vw !important;
+    max-height: 100vh !important;
+    object-fit: contain;
+    background: #000;
+    z-index: 10000;
+    padding: 12px;
+    box-sizing: border-box;
+    cursor: zoom-out;
+  }
+</style>
 
 </body>
 </html>
